@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Celebrity Aesthetician — Luxury Spa & Beauty</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black: #080706;
+  --deep: #100e0c;
+  --card: #161310;
+  --border: #2a2218;
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --gold-dim: #6b5520;
+  --cream: #f0e6d0;
+  --text: #c8b898;
+  --muted: #7a6a52;
+  --white: #faf7f2;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 20px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(to bottom, rgba(8,7,6,0.95), transparent);
+}
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+.nav-book {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 10px 24px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.nav-book:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 40px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 60%, #c9a84c12, transparent),
+    radial-gradient(ellipse 40% 30% at 20% 80%, #c9a84c08, transparent);
+}
+
+.hero-eyebrow {
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-eyebrow::before,
+.hero-eyebrow::after {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--gold-dim);
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  font-weight: 300;
+  line-height: 1.0;
+  color: var(--cream);
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.hero-sub {
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 50px;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 16px 40px;
+  background: var(--gold);
+  color: var(--black);
+  text-decoration: none;
+  transition: all 0.3s;
+  font-weight: 500;
+}
+
+.btn-primary:hover { background: var(--gold-light); }
+
+.btn-outline {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 16px 40px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  animation: bounce 2s infinite;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--gold-dim), transparent);
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+/* MARQUEE */
+.marquee-wrap {
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  background: var(--deep);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 60px;
+  animation: marquee 20s linear infinite;
+  white-space: nowrap;
+}
+
+.marquee-item {
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+.marquee-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ABOUT */
+.about {
+  padding: 120px 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.about-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.about-label::after { content: ''; flex: 1; height: 1px; background: var(--gold-dim); opacity: 0.4; }
+
+.about h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.2;
+  margin-bottom: 24px;
+}
+
+.about h2 em { font-style: italic; color: var(--gold); }
+
+.about p {
+  font-size: 0.82rem;
+  color: var(--text);
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.stat {
+  border-left: 1px solid var(--gold-dim);
+  padding-left: 20px;
+}
+
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.about-image {
+  aspect-ratio: 3/4;
+  background: var(--card);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-image-placeholder {
+  text-align: center;
+  color: var(--muted);
+}
+
+.about-image-placeholder .icon { font-size: 3rem; margin-bottom: 12px; }
+.about-image-placeholder p { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+.about-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 30%, #c9a84c10, transparent 70%);
+}
+
+.about-image::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 40%;
+  background: linear-gradient(to top, var(--card), transparent);
+}
+
+/* SERVICES */
+.services {
+  padding: 100px 60px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-eyebrow {
+  font-size: 0.55rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.2;
+}
+
+.section-title em { font-style: italic; color: var(--gold); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.service-card {
+  background: var(--deep);
+  padding: 36px 28px;
+  transition: background 0.3s;
+  cursor: default;
+}
+
+.service-card:hover { background: var(--card); }
+
+.service-icon {
+  font-size: 1.6rem;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.service-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+
+.service-desc {
+  font-size: 0.68rem;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.service-price {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* EXPERIENCE */
+.experience {
+  padding: 100px 60px;
+  background: var(--deep);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.experience-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.experience h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.2;
+  margin-bottom: 24px;
+}
+
+.experience h2 em { font-style: italic; color: var(--gold); }
+
+.experience p {
+  font-size: 0.8rem;
+  color: var(--text);
+  line-height: 1.9;
+  margin-bottom: 32px;
+}
+
+.perks {
+  display: grid;
+  gap: 16px;
+}
+
+.perk {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.perk-icon {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--gold-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  color: var(--gold);
+}
+
+.perk-title {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--cream);
+  margin-bottom: 3px;
+}
+
+.perk-desc {
+  font-size: 0.65rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.testimonials {
+  display: grid;
+  gap: 16px;
+}
+
+.testimonial {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 24px;
+  position: relative;
+}
+
+.testimonial::before {
+  content: '"';
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4rem;
+  color: var(--gold-dim);
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  line-height: 1;
+}
+
+.testimonial-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--text);
+  line-height: 1.8;
+  margin-bottom: 16px;
+  padding-top: 20px;
+}
+
+.testimonial-author {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* BOOKING */
+.booking {
+  padding: 120px 60px;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.booking h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.booking h2 em { font-style: italic; color: var(--gold); }
+
+.booking p {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.9;
+  margin-bottom: 40px;
+}
+
+.booking-options {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.booking-option {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  transition: border-color 0.3s;
+  cursor: pointer;
+}
+
+.booking-option:hover { border-color: var(--gold); }
+
+.booking-option-icon { font-size: 1.2rem; }
+
+.booking-option-text {
+  text-align: left;
+}
+
+.booking-option-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+
+.booking-option-name {
+  font-size: 0.78rem;
+  color: var(--cream);
+}
+
+.location-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 8px 20px;
+}
+
+.location-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* FOOTER */
+footer {
+  background: var(--deep);
+  border-top: 1px solid var(--border);
+  padding: 60px;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 50px;
+}
+
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.footer-desc {
+  font-size: 0.7rem;
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 280px;
+}
+
+.footer-title {
+  font-size: 0.55rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  margin-bottom: 20px;
+}
+
+.footer-links {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.footer-links a {
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.3s;
+  letter-spacing: 0.05em;
+}
+
+.footer-links a:hover { color: var(--gold); }
+
+.footer-bottom {
+  max-width: 1100px;
+  margin: 0 auto;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@media (max-width: 768px) {
+  nav { padding: 20px 24px; }
+  .nav-links { display: none; }
+  .hero { padding: 100px 24px 60px; }
+  .about, .experience-inner { grid-template-columns: 1fr; gap: 40px; }
+  .about { padding: 60px 24px; }
+  .services { padding: 60px 24px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .experience { padding: 60px 24px; }
+  .booking { padding: 60px 24px; }
+  footer { padding: 40px 24px; }
+  .footer-inner { grid-template-columns: 1fr; gap: 30px; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Celebrity Aesthetician</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#consultation">Consultation</a></li>
+    <li><a href="#booking">Book</a></li>
+  </ul>
+  <a href="#booking" class="nav-book">Book Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Luxury Beauty & Spa · Cameroon</div>
+  <h1>Where Beauty<br>Meets <em>Luxury</em></h1>
+  <p class="hero-sub">Premium aesthetics · Full body treatments · Celebrity experience</p>
+  <div class="hero-cta">
+    <a href="#booking" class="btn-primary">Book Your Experience</a>
+    <a href="#services" class="btn-outline">View Services</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Discover
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="marquee-dot"></span> Facials</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Lash Extensions</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Microblading</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Teeth Whitening</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Full Body Massage</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Nail Art</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Pink Lips</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Brow Lamination</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Pedicure</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Hip Enhancement</div>
+    <!-- repeat for seamless loop -->
+    <div class="marquee-item"><span class="marquee-dot"></span> Facials</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Lash Extensions</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Microblading</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Teeth Whitening</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Full Body Massage</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Nail Art</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Pink Lips</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Brow Lamination</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Pedicure</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Hip Enhancement</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div>
+    <div class="about-label">Our Story</div>
+    <h2>More Than Beauty.<br><em>An Experience.</em></h2>
+    <p>At Celebrity Aesthetician, we believe everyone deserves to feel like the most radiant version of themselves. We don't just offer treatments — we craft experiences that leave you glowing from the inside out.</p>
+    <p>Based in Cameroon, our team of expert aestheticians serves both men and women with the precision, care, and artistry you deserve.</p>
+    <div class="about-stats">
+      <div class="stat">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Premium Services</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">★ 5.0</div>
+        <div class="stat-label">Client Rating</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">CMR</div>
+        <div class="stat-label">Based in Cameroon</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-image">
+    <div class="about-image-placeholder">
+      <div class="icon">✨</div>
+      <p>Your photo here</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header">
+    <div class="section-eyebrow">What We Offer</div>
+    <h2 class="section-title">Our <em>Signature</em> Services</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">✨</span>
+      <div class="service-name">Luxury Facials</div>
+      <div class="service-desc">Deeply cleansing and rejuvenating facial treatments customised for your skin type. Glow like never before.</div>
+      <div class="service-price">Book to get pricing →</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">👁️</span>
+      <div class="service-name">Lash Extensions</div>
+      <div class="service-desc">Fuller, longer, fluttery lashes that wake up camera-ready. Classic, hybrid, or volume sets available.</div>
+      <div class="service-price">Book to get pricing →</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🤍</span>
+      <div class="service-name">Microblading & Micro Shading</div>
+      <div class="service-desc">Perfectly shaped, natural-looking brows that last. Wake up with your brows already done.</div>
+      <div class="service-price">Book to get pricing →</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">💆‍♀️</span>
+      <div class="service-name">Full Body Massage</div>
+      <div class="service-desc">Melt away tension with our signature full body massage. Swedish, deep tissue, and relaxation options.</div>
+      <div class="service-price">Book to get pricing →</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🦷</span>
+      <div class="service-name">Teeth Whitening</div>
+      <div class="service-desc">Professional-grade whitening for a brighter, more confident smile. Results you can see immediately.</div>
+      <div class="service-price">Book to get pricing →</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">💋</span>
+      <div class="service-name">Pink Lips Treatment</div>
+      <div class="service-desc">Achieve naturally pink, luscious lips with our signature lip treatment. Subtle, beautiful, irresistible.</div>
+      <div class="service-price">Book to get pricing →</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">💅</span>
+      <div class="service-name">Nails & Pedicure</div>
+      <div class="service-desc">Gorgeous nail art and relaxing pedicure treatments. From classic French to bold custom designs.</div>
+      <div class="service-price">Book to get pricing →</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🌸</span>
+      <div class="service-name">Brow Lamination</div>
+      <div class="service-desc">Fluffy, perfectly groomed brows that stay in place all day. The Instagram brow look — in real life.</div>
+      <div class="service-price">Book to get pricing →</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">✦</span>
+      <div class="service-name">Butt & Hip Enhancement</div>
+      <div class="service-desc">Non-invasive body contouring and enhancement treatments for a more sculpted, confident silhouette.</div>
+      <div class="service-price">Book to get pricing →</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience">
+  <div class="experience-inner">
+    <div>
+      <div class="about-label">The Experience</div>
+      <h2>You Deserve to<br>Feel <em>Celebrated.</em></h2>
+      <p>Every visit to Celebrity Aesthetician is more than a treatment — it's a ritual. We take care of every detail so you leave feeling like the celebrity you are.</p>
+      <div class="perks">
+        <div class="perk">
+          <div class="perk-icon">✦</div>
+          <div>
+            <div class="perk-title">Premium Products Only</div>
+            <div class="perk-desc">We use only the highest quality beauty products for every treatment.</div>
+          </div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">✦</div>
+          <div>
+            <div class="perk-title">Expert Aestheticians</div>
+            <div class="perk-desc">Trained, certified professionals who treat your beauty with precision and care.</div>
+          </div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">✦</div>
+          <div>
+            <div class="perk-title">Personalised Service</div>
+            <div class="perk-desc">Every client is unique. Every treatment is tailored specifically to you.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonials">
+      <div class="testimonial">
+        <div class="testimonial-text">I walked in feeling tired and walked out feeling like a whole new woman. The facial alone was worth every penny — my skin has never looked this good.</div>
+        <div class="testimonial-author">— Amara N., Yaoundé</div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-text">My lashes are everything. People stop me on the street to ask where I got them done. Celebrity Aesthetician is the only place I trust for my beauty.</div>
+        <div class="testimonial-author">— Christelle M., Douala</div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-text">The microblading changed my life. I wake up every morning with perfect brows. Best investment I've ever made in myself.</div>
+        <div class="testimonial-author">— Sandra K., Cameroon</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FREE CONSULTATION -->
+<section style="padding: 100px 60px; background: var(--deep); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);" id="consultation">
+  <div style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;">
+    <div>
+      <div class="about-label">No Commitment</div>
+      <h2 style="font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; color: var(--cream); line-height: 1.2; margin-bottom: 20px;">Free <em style="font-style:italic; color: var(--gold);">Consultation</em><br>— Always.</h2>
+      <p style="font-size: 0.8rem; color: var(--text); line-height: 1.9; margin-bottom: 16px;">Not sure which treatment is right for you? Book a free consultation with one of our expert aestheticians and we'll guide you to the perfect experience for your skin, your goals, and your budget.</p>
+      <p style="font-size: 0.8rem; color: var(--text); line-height: 1.9; margin-bottom: 32px;">No pressure. No obligation. Just honest, expert advice — open to everyone, men and women. Because you deserve to make informed choices about your beauty.</p>
+      <a href="#booking" class="btn-primary" style="display: inline-block;">Book Free Consultation</a>
+    </div>
+    <div style="display: grid; gap: 14px;">
+      <div style="background: var(--card); border: 1px solid var(--border); padding: 22px 24px; display: flex; gap: 16px; align-items: flex-start;">
+        <div style="width: 36px; height: 36px; border: 1px solid var(--gold-dim); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; color: var(--gold);">01</div>
+        <div>
+          <div style="font-size: 0.75rem; font-weight: 500; color: var(--cream); margin-bottom: 4px;">Reach Out</div>
+          <div style="font-size: 0.65rem; color: var(--muted); line-height: 1.7;">Message us on WhatsApp or TikTok to schedule your free consultation slot.</div>
+        </div>
+      </div>
+      <div style="background: var(--card); border: 1px solid var(--border); padding: 22px 24px; display: flex; gap: 16px; align-items: flex-start;">
+        <div style="width: 36px; height: 36px; border: 1px solid var(--gold-dim); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; color: var(--gold);">02</div>
+        <div>
+          <div style="font-size: 0.75rem; font-weight: 500; color: var(--cream); margin-bottom: 4px;">We Listen</div>
+          <div style="font-size: 0.65rem; color: var(--muted); line-height: 1.7;">Tell us your goals, concerns, and what you'd love to achieve. We personalise everything.</div>
+        </div>
+      </div>
+      <div style="background: var(--card); border: 1px solid var(--border); padding: 22px 24px; display: flex; gap: 16px; align-items: flex-start;">
+        <div style="width: 36px; height: 36px; border: 1px solid var(--gold-dim); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; color: var(--gold);">03</div>
+        <div>
+          <div style="font-size: 0.75rem; font-weight: 500; color: var(--cream); margin-bottom: 4px;">We Recommend</div>
+          <div style="font-size: 0.65rem; color: var(--muted); line-height: 1.7;">Get honest expert recommendations tailored to you — then book when you're ready.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="section-eyebrow">Ready?</div>
+  <h2>Book Your<br><em>Experience</em></h2>
+  <p>Ready to glow? Reach out to us directly to book your appointment or free consultation. We'll confirm your slot and walk you through everything.</p>
+  <div class="booking-options">
+    <div class="booking-option">
+      <div class="booking-option-icon">💬</div>
+      <div class="booking-option-text">
+        <div class="booking-option-label">Message us on</div>
+        <div class="booking-option-name">WhatsApp</div>
+      </div>
+    </div>
+    <div class="booking-option">
+      <div class="booking-option-icon">🎵</div>
+      <div class="booking-option-text">
+        <div class="booking-option-label">Follow & DM on</div>
+        <div class="booking-option-name">TikTok</div>
+      </div>
+    </div>
+    <div class="booking-option">
+      <div class="booking-option-icon">✨</div>
+      <div class="booking-option-text">
+        <div class="booking-option-label">Completely free</div>
+        <div class="booking-option-name">Consultation</div>
+      </div>
+    </div>
+  </div>
+  <div class="location-badge">
+    <div class="location-dot"></div>
+    Now serving Cameroon
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Celebrity Aesthetician</div>
+      <p class="footer-desc">Premium beauty and spa services in Cameroon. Because everyone deserves to feel like the celebrity they are.</p>
+    </div>
+    <div>
+      <div class="footer-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#">Facials</a></li>
+        <li><a href="#">Lash Extensions</a></li>
+        <li><a href="#">Microblading</a></li>
+        <li><a href="#">Body Massage</a></li>
+        <li><a href="#">Nails & Pedicure</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Connect</div>
+      <ul class="footer-links">
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">WhatsApp</a></li>
+        <li><a href="#">Book Appointment</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Celebrity Aesthetician · Cameroon</span>
+    <span>Luxury Beauty & Spa</span>
+  </div>
+</footer>
+
+</body>
+</html>
